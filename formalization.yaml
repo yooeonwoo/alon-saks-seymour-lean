@@ -1,0 +1,53 @@
+version: "v0.4"
+project:
+  name: "Alon–Saks–Seymour and Graham–Pollak"
+  description: "Three finite graph theorems about partitions of edges into bicliques. The solution proves the complete graph formula and constructs graphs with polynomially larger chromatic number."
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+repository:
+  role: "substantive-development"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C70"]
+sources:
+  - title: "On the addressing problem for loop switching"
+    authors: ["Ronald L. Graham", "Henry O. Pollak"]
+    location: "Bell System Technical Journal 50 (1971), 2495–2519"
+    type: "article"
+    relationship: "independently-proves"
+  - title: "A counterexample to the Alon–Saks–Seymour conjecture and related problems"
+    authors: ["Hao Huang", "Benny Sudakov"]
+    id: "arxiv:1002.4687"
+    location: "Combinatorica 32 (2012), 205–219"
+    type: "article"
+    relationship: "independently-proves"
+    note: "The Lean proof uses a six-coordinate construction."
+  - title: "Formal Conjectures — The Alon–Saks–Seymour conjecture (disproved)"
+    authors: ["The Formal Conjectures Authors"]
+    id: "f606af160664c5a10952e9a957b100a1cd45bbeb"
+    location: "FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean"
+    type: "Lean statement source"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    note: "The three definitions and three theorem signatures are reproduced verbatim."
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex in Orca"
+      tool_setup: "Local Mathlib, a finite exact-cover search, Lean elaboration and kernel checking."
+status:
+  scope: "All three research-solved statements in the pinned source module."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+review:
+  status: "self-assessed"
+  reviewers: []
+alignment:
+  namespace: "AlonSaksSeymourConjecture"
+  statements:
+    - "alon_saks_seymour_conjecture"
+    - "alon_saks_seymour_conjecture.variants.graham_pollak"
+    - "alon_saks_seymour_conjecture.variants.huang_sudakov"

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [],
+  "theorem_names": [
+    "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture",
+    "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.graham_pollak",
+    "AlonSaksSeymourConjecture.alon_saks_seymour_conjecture.variants.huang_sudakov"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
