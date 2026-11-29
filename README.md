@@ -19,3 +19,7 @@ The bounds give the requested $6/5$ exponent for every integer budget with the e
 Use the Lean/Mathlib toolchain pinned in `lean-toolchain` and `lake-manifest.json`. Run `lake build` and `lake env leanchecker Solution`. On Linux with Bubblewrap, `scripts/verify-comparator.sh` runs Comparator with the bundled NanoDa and con-ron checkers. The local macOS run passed all three kernels using Comparator’s `--inadvisably-no-sandbox` flag because Bubblewrap is unavailable on macOS. The full outputs of all eight checks are in `.lake/verification.txt`.
 
 The source bibliography and authorship information are in [formalization.yaml](formalization.yaml).
+
+## Development & Verification
+- **Production:** Under human maintainer direction (`Eonwoo Yoo`), the AI coding agent (`Codex in Orca (GPT-6)`) drafted the original Lean 4 proof modules and packaging from the cited mathematical sources and pinned upstream statements.
+- **Self-assessment:** The maintainer (`Eonwoo Yoo`) audited statement and definition fidelity, Mathlib-only source originality, `0 sorry` outside `Challenge.lean`, standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and independent verification via `lake build`, `leanchecker`, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.

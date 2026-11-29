@@ -1,53 +1,82 @@
-version: "v0.4"
+version: v0.4
 project:
-  name: "Alon–Saks–Seymour and Graham–Pollak"
-  description: "Three finite graph theorems about partitions of edges into bicliques. The solution proves the complete graph formula and constructs graphs with polynomially larger chromatic number."
-  authors: ["Eonwoo Yoo (yooeonwoo)"]
-  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
-  license: "Apache-2.0"
+  name: Alon–Saks–Seymour and Graham–Pollak
+  description: Three finite graph theorems about partitions of edges into bicliques. The solution proves
+    the complete graph formula and constructs graphs with polynomially larger chromatic number.
+  authors:
+  - Eonwoo Yoo (yooeonwoo)
+  responsible_maintainers:
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
 repository:
-  role: "substantive-development"
+  role: substantive-development
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05C15", "05C70"]
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+  - 05C70
 sources:
-  - title: "On the addressing problem for loop switching"
-    authors: ["Ronald L. Graham", "Henry O. Pollak"]
-    location: "Bell System Technical Journal 50 (1971), 2495–2519"
-    type: "article"
-    relationship: "independently-proves"
-  - title: "A counterexample to the Alon–Saks–Seymour conjecture and related problems"
-    authors: ["Hao Huang", "Benny Sudakov"]
-    id: "arxiv:1002.4687"
-    location: "Combinatorica 32 (2012), 205–219"
-    type: "article"
-    relationship: "independently-proves"
-    note: "The Lean proof uses a six-coordinate construction."
-  - title: "Formal Conjectures — The Alon–Saks–Seymour conjecture (disproved)"
-    authors: ["The Formal Conjectures Authors"]
-    id: "f606af160664c5a10952e9a957b100a1cd45bbeb"
-    location: "FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean"
-    type: "Lean statement source"
-    relationship: "formalizes"
-    license: "Apache-2.0"
-    note: "The three definitions and three theorem signatures are reproduced verbatim."
+- title: On the addressing problem for loop switching
+  authors:
+  - Ronald L. Graham
+  - Henry O. Pollak
+  location: Bell System Technical Journal 50 (1971), 2495–2519
+  type: article
+  relationship: independently-proves
+- title: A counterexample to the Alon–Saks–Seymour conjecture and related problems
+  authors:
+  - Hao Huang
+  - Benny Sudakov
+  id: arxiv:1002.4687
+  location: Combinatorica 32 (2012), 205–219
+  type: article
+  relationship: independently-proves
+  note: The Lean proof uses a six-coordinate construction.
+- title: Formal Conjectures — The Alon–Saks–Seymour conjecture (disproved)
+  authors:
+  - The Formal Conjectures Authors
+  id: f606af160664c5a10952e9a957b100a1cd45bbeb
+  location: FormalConjectures/Wikipedia/AlonSaksSeymourConjecture.lean
+  type: Lean statement source
+  relationship: formalizes
+  license: Apache-2.0
+  note: The three definitions and three theorem signatures are reproduced verbatim.
 automation:
   methods:
-    - method: "agent"
-      models: ["GPT-6"]
-      framework: "Codex in Orca"
-      tool_setup: "Local Mathlib, a finite exact-cover search, Lean elaboration and kernel checking."
+  - method: agent
+    models:
+    - GPT-6
+    framework: Codex in Orca
+    tool_setup: Local Mathlib, a finite exact-cover search, Lean elaboration and kernel checking.
+    prompting_notes: Under human maintainer direction (Eonwoo Yoo), the AI coding agent (Codex in Orca
+      (GPT-6)) read the cited mathematical sources and pinned upstream statements and drafted the original
+      Lean 4 proof modules, Challenge/Solution packaging, and verification scripts. The human maintainer
+      selected the target problem, supplied the statement specification and originality/standard-axiom
+      constraints, and directed packaging and verification.
+  notes: Proof modules were authored with AI assistance (Codex in Orca (GPT-6)) under human maintainer
+    direction and verified mechanically by the Lean 4 kernel, leanchecker, and Palomar Comparator across
+    the Lean, NanoDa, and con-ron kernels.
 status:
-  scope: "All three research-solved statements in the pinned source module."
+  scope: All three research-solved statements in the pinned source module.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 review:
-  status: "self-assessed"
-  reviewers: []
+  status: self-assessed
+  reviewers:
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer (Eonwoo Yoo), who checked statement and definition
+    fidelity against the cited sources and pinned upstream declarations, Mathlib-only source originality,
+    zero-sorry completeness outside Challenge.lean, standard axioms only (propext, Classical.choice, Quot.sound),
+    and independent kernel verification via lake build, leanchecker, and Palomar Comparator (Lean, NanoDa,
+    and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "AlonSaksSeymourConjecture"
+  namespace: AlonSaksSeymourConjecture
   statements:
-    - "alon_saks_seymour_conjecture"
-    - "alon_saks_seymour_conjecture.variants.graham_pollak"
-    - "alon_saks_seymour_conjecture.variants.huang_sudakov"
+  - alon_saks_seymour_conjecture
+  - alon_saks_seymour_conjecture.variants.graham_pollak
+  - alon_saks_seymour_conjecture.variants.huang_sudakov
